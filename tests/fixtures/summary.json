@@ -1,0 +1,21 @@
+{
+  "job_id": "job-abc123",
+  "summaries": [
+    {
+      "id": "sum-001",
+      "prompt_type": "executive_summary",
+      "content": "This episode covers the latest trends in AI fundraising.",
+      "model_used": "claude-3-5-sonnet",
+      "citations": [
+        {
+          "id": "cit-001",
+          "transcript_id": "seg-001",
+          "chunk_id": null,
+          "summary_text": "latest trends in AI fundraising",
+          "relevance_score": 0.92,
+          "citation_type": "direct"
+        }
+      ]
+    }
+  ]
+}

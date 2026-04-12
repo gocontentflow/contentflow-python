@@ -1,0 +1,17 @@
+{
+  "job_id": "job-abc123",
+  "entities": [
+    {
+      "id": "ent-001",
+      "canonical_name": "OpenAI",
+      "entity_type": "company",
+      "mention_count": 5
+    },
+    {
+      "id": "ent-002",
+      "canonical_name": "Sam Altman",
+      "entity_type": "person",
+      "mention_count": 3
+    }
+  ]
+}

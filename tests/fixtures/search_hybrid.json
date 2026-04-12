@@ -1,0 +1,29 @@
+{
+  "query": "AI fundraising",
+  "found": 2,
+  "search_time_ms": 150,
+  "results": [
+    {
+      "job_id": "job-abc123",
+      "title": "AI Investment Trends 2024",
+      "youtube_video_id": "dQw4w9WgXcQ",
+      "rrf_score": 0.95,
+      "best_chunk_text": "VCs are increasingly focusing on AI infrastructure startups.",
+      "matched_topics": [{"id": "top-001", "name": "Artificial Intelligence"}],
+      "matched_entities": [{"id": "ent-001", "name": "OpenAI"}]
+    }
+  ],
+  "segment_results": [
+    {
+      "segment_id": "vseg-002",
+      "job_id": "job-abc123",
+      "title": "AI Fundraising Strategies",
+      "text": "The Series A landscape has shifted dramatically.",
+      "start": 120.5,
+      "stop": 450.0,
+      "speakers": ["Bob Smith"],
+      "video_title": "AI Investment Trends 2024",
+      "rrf_score": 0.92
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "job_id": "job-abc123",
+  "speakers": [
+    {
+      "speaker_id": "spk-001",
+      "speaker_name": "Alice Johnson",
+      "company_org": "TechCorp",
+      "role_in_content": "Host",
+      "is_host": true
+    },
+    {
+      "speaker_id": "spk-002",
+      "speaker_name": "Bob Smith",
+      "company_org": "StartupCo",
+      "role_in_content": "Guest",
+      "is_host": false
+    }
+  ]
+}

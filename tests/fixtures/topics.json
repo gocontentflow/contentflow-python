@@ -1,0 +1,19 @@
+{
+  "job_id": "job-abc123",
+  "topics": [
+    {
+      "id": "top-001",
+      "name": "Artificial Intelligence",
+      "slug": "artificial-intelligence",
+      "confidence": 0.95,
+      "is_primary": true
+    },
+    {
+      "id": "top-002",
+      "name": "Venture Capital",
+      "slug": "venture-capital",
+      "confidence": 0.82,
+      "is_primary": false
+    }
+  ]
+}

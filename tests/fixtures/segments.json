@@ -1,0 +1,25 @@
+{
+  "job_id": "job-abc123",
+  "segments": [
+    {
+      "id": "vseg-001",
+      "title": "Introduction and Overview",
+      "segment_type": "topic",
+      "start": 0.0,
+      "stop": 120.5,
+      "duration": 120.5,
+      "speakers": ["Alice Johnson", "Bob Smith"],
+      "topic_summary": "Host introduces the guest and previews the discussion."
+    },
+    {
+      "id": "vseg-002",
+      "title": "AI Fundraising Strategies",
+      "segment_type": "topic",
+      "start": 120.5,
+      "stop": 450.0,
+      "duration": 329.5,
+      "speakers": ["Bob Smith"],
+      "topic_summary": "Deep dive into current AI fundraising landscape."
+    }
+  ]
+}

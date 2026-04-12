@@ -1,0 +1,14 @@
+[
+  {
+    "text": "Welcome to the podcast. Today we're discussing AI.",
+    "start": 0.0,
+    "stop": 5.5,
+    "speaker": "Alice Johnson"
+  },
+  {
+    "text": "Thanks for having me. Let me share our experience.",
+    "start": 5.5,
+    "stop": 10.2,
+    "speaker": "Bob Smith"
+  }
+]

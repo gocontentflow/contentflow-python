@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "contentflow-sdk"
+dynamic = ["version"]
+description = "Python SDK for the ContentFlow Podcast Intelligence API"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    { name = "ContentFlow", email = "developers@gocontentflow.com" },
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "httpx>=0.25.0,<1",
+    "pydantic>=2.0.0,<3",
+    "anyio>=3.0.0,<5",
+]
+
+[project.optional-dependencies]
+cli = [
+    "click>=8.0.0,<9",
+    "rich>=13.0.0,<14",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "respx>=0.21",
+    "ruff>=0.4",
+    "pyright>=1.1",
+]
+
+[project.scripts]
+contentflow = "contentflow.cli:cli"
+
+[project.urls]
+Homepage = "https://gocontentflow.com"
+Documentation = "https://gocontentflow.com/docs/api"
+Repository = "https://github.com/contentflow-ai/contentflow-python"
+
+[tool.hatch.version]
+path = "src/contentflow/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/contentflow"]
+
+[tool.ruff]
+line-length = 119
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pyright]
+typeCheckingMode = "strict"
+pythonVersion = "3.9"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

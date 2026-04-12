@@ -1,0 +1,17 @@
+{
+  "query": "how to handle investor objections",
+  "found": 1,
+  "reranked": true,
+  "results": [
+    {
+      "job_id": "job-abc123",
+      "score": 0.89,
+      "similarity_score": 0.87,
+      "title": "Fundraising Masterclass",
+      "youtube_video_id": "xyz789",
+      "best_chunk_text": "When investors push back on valuation, the key is to...",
+      "best_chunk_start": 342.5,
+      "best_chunk_speaker": "Bob Smith"
+    }
+  ]
+}
