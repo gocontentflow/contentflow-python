@@ -8,8 +8,7 @@ def cli() -> None:
         import sys
 
         print(
-            "CLI dependencies not installed. Install with:\n\n"
-            "  pip install contentflow-sdk[cli]\n",
+            "CLI dependencies not installed. Install with:\n\n  pip install contentflow-sdk[cli]\n",
             file=sys.stderr,
         )
         sys.exit(1)

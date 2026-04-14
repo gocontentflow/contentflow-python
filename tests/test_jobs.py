@@ -35,9 +35,7 @@ class TestJobsGet:
 
     @respx.mock
     def test_get_job_not_found(self, client: ContentFlow) -> None:
-        respx.get(f"{BASE}/jobs/bad-id").mock(
-            return_value=httpx.Response(404, json={"detail": "Job not found"})
-        )
+        respx.get(f"{BASE}/jobs/bad-id").mock(return_value=httpx.Response(404, json={"detail": "Job not found"}))
         with pytest.raises(NotFoundError):
             client.jobs.get("bad-id")
 
@@ -45,9 +43,7 @@ class TestJobsGet:
 class TestJobsTranscript:
     @respx.mock
     def test_get_transcript_json(self, client: ContentFlow, transcript_json: list) -> None:
-        respx.get(f"{BASE}/jobs/job-abc123/transcript").mock(
-            return_value=httpx.Response(200, json=transcript_json)
-        )
+        respx.get(f"{BASE}/jobs/job-abc123/transcript").mock(return_value=httpx.Response(200, json=transcript_json))
         result = client.jobs.get_transcript("job-abc123", format="json")
         assert len(result.segments) == 2
         assert result.segments[0].text.startswith("Welcome")
@@ -55,9 +51,7 @@ class TestJobsTranscript:
     @respx.mock
     def test_get_transcript_srt(self, client: ContentFlow) -> None:
         srt_content = "1\n00:00:00,000 --> 00:00:05,500\nHello world\n"
-        respx.get(f"{BASE}/jobs/job-abc123/transcript").mock(
-            return_value=httpx.Response(200, text=srt_content)
-        )
+        respx.get(f"{BASE}/jobs/job-abc123/transcript").mock(return_value=httpx.Response(200, text=srt_content))
         result = client.jobs.get_transcript("job-abc123", format="srt")
         assert isinstance(result, str)
         assert "Hello world" in result
@@ -66,9 +60,7 @@ class TestJobsTranscript:
 class TestJobsSummary:
     @respx.mock
     def test_get_summary(self, client: ContentFlow, summary_json: dict) -> None:
-        respx.get(f"{BASE}/jobs/job-abc123/summary").mock(
-            return_value=httpx.Response(200, json=summary_json)
-        )
+        respx.get(f"{BASE}/jobs/job-abc123/summary").mock(return_value=httpx.Response(200, json=summary_json))
         result = client.jobs.get_summary("job-abc123")
         assert isinstance(result, JobSummaryResponse)
         assert len(result.summaries) == 1
@@ -78,9 +70,7 @@ class TestJobsSummary:
 class TestJobsSpeakers:
     @respx.mock
     def test_get_speakers(self, client: ContentFlow, speakers_json: dict) -> None:
-        respx.get(f"{BASE}/jobs/job-abc123/speakers").mock(
-            return_value=httpx.Response(200, json=speakers_json)
-        )
+        respx.get(f"{BASE}/jobs/job-abc123/speakers").mock(return_value=httpx.Response(200, json=speakers_json))
         result = client.jobs.get_speakers("job-abc123")
         assert isinstance(result, JobSpeakersResponse)
         assert result.speakers[0].speaker_name == "Alice Johnson"
@@ -89,9 +79,7 @@ class TestJobsSpeakers:
 class TestJobsEntities:
     @respx.mock
     def test_get_entities(self, client: ContentFlow, entities_json: dict) -> None:
-        respx.get(f"{BASE}/jobs/job-abc123/entities").mock(
-            return_value=httpx.Response(200, json=entities_json)
-        )
+        respx.get(f"{BASE}/jobs/job-abc123/entities").mock(return_value=httpx.Response(200, json=entities_json))
         result = client.jobs.get_entities("job-abc123")
         assert result.entities[0].canonical_name == "OpenAI"
 
@@ -99,9 +87,7 @@ class TestJobsEntities:
 class TestJobsTopics:
     @respx.mock
     def test_get_topics(self, client: ContentFlow, topics_json: dict) -> None:
-        respx.get(f"{BASE}/jobs/job-abc123/topics").mock(
-            return_value=httpx.Response(200, json=topics_json)
-        )
+        respx.get(f"{BASE}/jobs/job-abc123/topics").mock(return_value=httpx.Response(200, json=topics_json))
         result = client.jobs.get_topics("job-abc123")
         assert result.topics[0].name == "Artificial Intelligence"
 
@@ -109,8 +95,6 @@ class TestJobsTopics:
 class TestJobsSegments:
     @respx.mock
     def test_get_segments(self, client: ContentFlow, segments_json: dict) -> None:
-        respx.get(f"{BASE}/jobs/job-abc123/segments").mock(
-            return_value=httpx.Response(200, json=segments_json)
-        )
+        respx.get(f"{BASE}/jobs/job-abc123/segments").mock(return_value=httpx.Response(200, json=segments_json))
         result = client.jobs.get_segments("job-abc123")
         assert len(result.segments) == 2

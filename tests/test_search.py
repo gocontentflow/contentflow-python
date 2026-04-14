@@ -27,9 +27,7 @@ class TestHybridSearch:
 
     @respx.mock
     def test_with_filters(self, client: ContentFlow, search_hybrid_json: dict) -> None:
-        route = respx.get(f"{BASE}/search").mock(
-            return_value=httpx.Response(200, json=search_hybrid_json)
-        )
+        route = respx.get(f"{BASE}/search").mock(return_value=httpx.Response(200, json=search_hybrid_json))
         client.search.hybrid(
             "AI fundraising",
             limit=10,
@@ -46,9 +44,7 @@ class TestHybridSearch:
 class TestSemanticSearch:
     @respx.mock
     def test_basic(self, client: ContentFlow, search_semantic_json: dict) -> None:
-        respx.get(f"{BASE}/search/semantic").mock(
-            return_value=httpx.Response(200, json=search_semantic_json)
-        )
+        respx.get(f"{BASE}/search/semantic").mock(return_value=httpx.Response(200, json=search_semantic_json))
         result = client.search.semantic("investor objections")
         assert isinstance(result, SemanticSearchResponse)
         assert result.reranked is True

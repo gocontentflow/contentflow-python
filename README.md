@@ -3,6 +3,7 @@
 > Podcast intelligence API — transcripts, semantic search, entity extraction, topic classification, and AI summaries from 50,000+ hours of business podcasts.
 
 [![PyPI version](https://img.shields.io/pypi/v/contentflow-sdk.svg)](https://pypi.org/project/contentflow-sdk/)
+[![CI](https://github.com/gocontentflow/contentflow-python/actions/workflows/ci.yml/badge.svg)](https://github.com/gocontentflow/contentflow-python/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 

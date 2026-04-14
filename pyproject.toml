@@ -51,7 +51,9 @@ contentflow = "contentflow.cli:cli"
 [project.urls]
 Homepage = "https://gocontentflow.com"
 Documentation = "https://gocontentflow.com/docs/api"
-Repository = "https://github.com/contentflow-ai/contentflow-python"
+Repository = "https://github.com/gocontentflow/contentflow-python"
+Issues = "https://github.com/gocontentflow/contentflow-python/issues"
+Changelog = "https://github.com/gocontentflow/contentflow-python/blob/main/CHANGELOG.md"
 
 [tool.hatch.version]
 path = "src/contentflow/_version.py"

@@ -101,9 +101,7 @@ class Jobs(SyncResource):
     @overload
     def get_transcript(self, job_id: str, *, format: Literal["srt", "markdown", "plain"]) -> str: ...
 
-    def get_transcript(
-        self, job_id: str, *, format: str = "json"
-    ) -> TranscriptResponse | str:
+    def get_transcript(self, job_id: str, *, format: str = "json") -> TranscriptResponse | str:
         """Download the transcript for a completed job.
 
         Args:
@@ -201,9 +199,7 @@ class AsyncJobs(AsyncResource):
     @overload
     async def get_transcript(self, job_id: str, *, format: Literal["srt", "markdown", "plain"]) -> str: ...
 
-    async def get_transcript(
-        self, job_id: str, *, format: str = "json"
-    ) -> TranscriptResponse | str:
+    async def get_transcript(self, job_id: str, *, format: str = "json") -> TranscriptResponse | str:
         """Download the transcript for a completed job."""
         if format == "json":
             response = await self._client._request("GET", f"/jobs/{job_id}/transcript", params={"format": "json"})
